@@ -35,7 +35,6 @@
           <DiskPie :value="ramPercent" />
           <b>{{ trans.ram }} {{ roundedPercent(ramPercent) }}%</b>
           <span class="pie-sub">{{ ramUsageText }}</span>
-          <span v-if="hasSwapData" class="pie-sub">{{ trans.swap }} {{ swapUsageText }}</span>
         </div>
         <div class="pie-item">
           <DiskPie :value="diskPercent" />
@@ -52,6 +51,11 @@
       <div class="card-kv">
         <span>{{ trans.networkTraffic }}</span>
         <span class="num"><span class="net-down">▼ {{ netInSpeed }}/s</span>&nbsp; <span class="net-up">▲ {{ netOutSpeed }}/s</span></span>
+
+        <template v-if="hasSwapData">
+          <span>{{ trans.swap }}</span>
+          <span class="num">{{ swapUsageText }}</span>
+        </template>
 
         <span>{{ trans.loadAvg }}</span>
         <span class="num">{{ loadAvg[0].toFixed(2) }}&nbsp; {{ loadAvg[1].toFixed(2) }}&nbsp; {{ loadAvg[2].toFixed(2) }}</span>
