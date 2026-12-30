@@ -35,7 +35,7 @@
           <DiskPie :value="ramPercent" />
           <b>{{ trans.ram }} {{ roundedPercent(ramPercent) }}%</b>
           <span class="pie-sub">{{ ramUsageText }}</span>
-          <span v-if="hasSwapData" class="pie-sub">{{ trans.swap }} {{ roundedPercent(swapPercent) }}%</span>
+          <span v-if="hasSwapData" class="pie-sub">{{ trans.swap }} {{ swapUsageText }}</span>
         </div>
         <div class="pie-item">
           <DiskPie :value="diskPercent" />
@@ -121,6 +121,7 @@ const {
   expireDateTitle,
   loadAvg,
   ramUsageText,
+  swapUsageText,
   diskUsageText,
   roundedPercent,
   isPingValid,

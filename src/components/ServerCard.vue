@@ -34,6 +34,12 @@
         <SegProgress :value="ramPercent" />
         <span class="num">{{ ramPercent.toFixed(2) }}%</span>
 
+        <template v-if="hasSwapData">
+          <span>{{ trans.swap }}</span>
+          <SegProgress :value="swapPercent" />
+          <span class="num">{{ swapPercent.toFixed(2) }}%</span>
+        </template>
+
         <span>{{ trans.disk }}</span>
         <SegProgress :value="diskPercent" />
         <span class="num">{{ diskPercent.toFixed(2) }}%</span>
@@ -95,6 +101,8 @@ const {
   statusText,
   cpuPercent,
   ramPercent,
+  swapPercent,
+  hasSwapData,
   diskPercent,
   trafficUsagePercent,
   trafficUsagePercentText,

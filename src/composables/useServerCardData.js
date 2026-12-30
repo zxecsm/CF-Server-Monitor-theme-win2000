@@ -246,6 +246,7 @@ export function useServerCardData(props) {
 
   const formatMetricUsage = (used, total) => `${formatBytes((Number(used) || 0) * 1024 * 1024)} / ${formatBytes((Number(total) || 0) * 1024 * 1024)}`
   const ramUsageText = computed(() => formatMetricUsage(props.server.ram_used, props.server.ram_total))
+  const swapUsageText = computed(() => formatMetricUsage(props.server.swap_used, props.server.swap_total))
   const diskUsageText = computed(() => formatMetricUsage(props.server.disk_used, props.server.disk_total))
 
   const isExpired = computed(() => {
@@ -496,6 +497,7 @@ export function useServerCardData(props) {
     loadAvg,
     uptimeText,
     ramUsageText,
+    swapUsageText,
     diskUsageText,
     isExpired,
     expireText,

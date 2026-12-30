@@ -132,6 +132,7 @@
                   <th><span class="col-head">{{ trans.osArch }}</span></th>
                   <th><span class="col-head">{{ trans.cpu }}</span></th>
                   <th><span class="col-head">{{ trans.ram }}</span></th>
+                  <th><span class="col-head">{{ trans.swap }}</span></th>
                   <th><span class="col-head">{{ trans.disk }}</span></th>
                   <th><span class="col-head">{{ trans.use }}</span></th>
                   <th><span class="col-head">TCP/UDP</span></th>
@@ -142,7 +143,7 @@
               </thead>
               <tbody>
                 <tr v-if="filteredServers.length === 0">
-                  <td colspan="12" class="table-empty">{{ trans.noData }}</td>
+                  <td colspan="13" class="table-empty">{{ trans.noData }}</td>
                 </tr>
                 <tr
                   v-for="server in filteredServers"
@@ -158,6 +159,7 @@
                   <td><span class="cell-flex"><OsIcon :os="server.os" />{{ formatSystemOs(server.os) }} / {{ server.arch || 'N/A' }}</span></td>
                   <td><span class="cell-meter"><SegProgress :value="usage(server, 'cpu')" />{{ usage(server, 'cpu').toFixed(1) }}%</span></td>
                   <td><span class="cell-meter"><SegProgress :value="usage(server, 'ram')" />{{ usage(server, 'ram').toFixed(1) }}%</span></td>
+                  <td><span class="cell-meter"><SegProgress :value="usage(server, 'swap')" />{{ usage(server, 'swap').toFixed(1) }}%</span></td>
                   <td><span class="cell-meter"><SegProgress :value="usage(server, 'disk')" />{{ usage(server, 'disk').toFixed(1) }}%</span></td>
                   <td>
                     <span v-if="sysConfig.show_tf && server.traffic_limit" class="cell-meter"><SegProgress :value="calcTrafficUsagePercent(server)" />{{ calcTrafficUsagePercent(server).toFixed(1) }}%</span>
@@ -595,6 +597,7 @@ const usage = (server, kind) => {
   let value = 0
   if (kind === 'cpu') value = parseFloat(server.cpu) || 0
   if (kind === 'ram' && server.ram_total > 0) value = (server.ram_used / server.ram_total) * 100
+  if (kind === 'swap' && server.swap_total > 0) value = (server.swap_used / server.swap_total) * 100
   if (kind === 'disk' && server.disk_total > 0) value = (server.disk_used / server.disk_total) * 100
   return Number.isFinite(value) ? value : 0
 }
