@@ -52,10 +52,8 @@
         <span>{{ trans.networkTraffic }}</span>
         <span class="num"><span class="net-down">▼ {{ netInSpeed }}/s</span>&nbsp; <span class="net-up">▲ {{ netOutSpeed }}/s</span></span>
 
-        <template v-if="hasSwapData">
-          <span>{{ trans.swap }}</span>
-          <span class="num">{{ swapUsageText }}</span>
-        </template>
+        <span>{{ trans.swap }}</span>
+        <span class="num">{{ swapUsageText }}</span>
 
         <span>{{ trans.loadAvg }}</span>
         <span class="num">{{ loadAvg[0].toFixed(2) }}&nbsp; {{ loadAvg[1].toFixed(2) }}&nbsp; {{ loadAvg[2].toFixed(2) }}</span>
@@ -111,7 +109,6 @@ const {
   cpuCores,
   ramPercent,
   swapPercent,
-  hasSwapData,
   diskPercent,
   trafficLimitSummary,
   trafficUsagePercent,
