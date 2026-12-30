@@ -640,7 +640,7 @@ const translations = reactive({
     latencyMonitor: '延迟',
     packetLoss: '丢包率',
     databaseUpgradeRequired: '请进入后台点击升级数据库',
-    swap: '交换分区',
+    swap: '交换',
     used: '已用',
     lastUpdate: '最后更新',
     workersUpdateAvailable: '新版',
